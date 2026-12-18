@@ -31,12 +31,23 @@ nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav a{flex:none;text-decoration:none;color:var(--muted);font-size:14px;padding:10px 10px;border-radius:8px}
 nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--soft)}
+nav a.active{color:var(--navy);background:var(--soft);font-weight:600;box-shadow:inset 0 -2px 0 var(--navy)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;border:1.5px solid var(--navy)}
 .btn.solid{background:var(--navy);color:var(--bg)}
 .btn.ghost{color:var(--navy)}
 .btn:focus-visible,nav a:focus-visible,.ico:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 header.top .btn{min-height:40px;padding:0 14px;font-size:14px}
-@media (max-width:560px){.brand{display:none}}
+nav.more-r{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
+nav.more-l{-webkit-mask-image:linear-gradient(to left,#000 82%,transparent);mask-image:linear-gradient(to left,#000 82%,transparent)}
+nav.more-l.more-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent)}
+@media (max-width:560px){
+ html{scroll-padding-top:112px}
+ header.top .wrap{flex-wrap:wrap;height:auto;gap:2px 12px;padding-top:8px}
+ .brand{flex:1;font-size:15px}
+ header.top .btn.solid{min-height:38px;padding:0 14px;font-size:14px}
+ nav{order:3;flex:0 0 100%;gap:2px;padding-bottom:6px}
+ nav a{font-size:13.5px;padding:8px 9px}
+}
 section{padding:72px 0}
 h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}
 h2{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
@@ -208,11 +219,13 @@ const svc=[
 const nums=[["1,000+","eBay listings handled"],["400+","listings audited and fixed"],["200+","product pages improved"]];
 const stores=[
  ["SolarEasy","Shopify store · Australia","https://www.solareasy.com.au/"],
+ ["LifeEasy","eBay store · Australia","https://www.ebay.com.au/str/lifeasyaus"],
  ["Auto Parts O' Souq","eBay store · Australia","https://www.ebay.com.au/str/auopartsouq"],
  ["Auto Parts O' Souq","WooCommerce site · Australia","https://autopartsouq.com.au/"],
  ["White Horse Technical Ltd","eBay store · UK","https://www.ebay.co.uk/str/whitehorsetechnicalltd"],
  ["UnixSurplus","eBay listings","https://unixsurplus.com/"],
- ["PlusDrives","eBay store","https://www.ebay.com/str/plusdrives"]
+ ["PlusDrives","eBay store","https://www.ebay.com/str/plusdrives"],
+ ["Honored Surplus","eBay store","https://www.ebay.com/str/honoredsurplus"]
 ];
 const tl=[
  {d:"Apr 2026 to now",c:"Australia",t:"SolarEasy and LifeEasy",r:"E-commerce Virtual Assistant · Full-time",
@@ -251,6 +264,66 @@ document.getElementById('tl').innerHTML=tl.map(e=>`<li><div class="when">${esc(e
 document.getElementById('toolgrid').innerHTML=tools.map(([h,a])=>`<div><h3>${esc(h)}</h3>${tg(a)}</div>`).join('');
 for(const a of document.querySelectorAll('.ico.todo'))a.addEventListener('click',e=>e.preventDefault());
 }
+
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  var nav=document.querySelector('nav');
+  var head=document.querySelector('header.top');
+  var root=document.documentElement;
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var last=null, lockI=-1, lockY=0, lockT=0;
+  function headH(){return head?head.getBoundingClientRect().height:60;}
+  function topOf(el){return el.getBoundingClientRect().top+window.scrollY;}
+  function syncPad(){root.style.scrollPaddingTop=(Math.round(headH())+12)+'px';}
+  function centerTab(a){
+    if(!a||nav.scrollWidth<=nav.clientWidth+1)return;
+    var ar=a.getBoundingClientRect(), nr=nav.getBoundingClientRect();
+    nav.scrollLeft+=(ar.left+ar.width/2)-(nr.left+nr.width/2);
+    fades();
+  }
+  function setActive(i){
+    links.forEach(function(a,j){
+      if(j===i){a.classList.add('active');a.setAttribute('aria-current','true');}
+      else{a.classList.remove('active');a.removeAttribute('aria-current');}
+    });
+    var a=links[i];
+    if(a&&a!==last)centerTab(a);
+    last=a||null;
+  }
+  function fades(){
+    var max=nav.scrollWidth-nav.clientWidth;
+    nav.classList.toggle('more-l',max>1&&nav.scrollLeft>2);
+    nav.classList.toggle('more-r',max>1&&nav.scrollLeft<max-2);
+  }
+  function update(){
+    if(lockI>=0){
+      if(Math.abs(window.scrollY-lockY)>3&&Date.now()-lockT<1500)return;
+      lockI=-1;
+    }
+    var i=-1, y=window.scrollY+headH()+24;
+    if(window.innerHeight+window.scrollY>=root.scrollHeight-4){i=secs.length-1;}
+    else{secs.forEach(function(sec,j){if(sec&&topOf(sec)<=y)i=j;});}
+    setActive(i);
+  }
+  links.forEach(function(a,j){
+    a.addEventListener('click',function(e){
+      var sec=secs[j]; if(!sec)return;
+      e.preventDefault();
+      var max=root.scrollHeight-window.innerHeight;
+      var y=Math.max(0,Math.min(max,Math.round(topOf(sec)-headH()-12)));
+      lockI=j; lockY=y; lockT=Date.now();
+      setActive(j);
+      window.scrollTo({top:y,behavior:reduce?'auto':'smooth'});
+      try{history.replaceState(null,'','#'+sec.id);}catch(err){}
+    });
+  });
+  var t=null;
+  window.addEventListener('scroll',function(){if(t)return;t=requestAnimationFrame(function(){t=null;update();});},{passive:true});
+  window.addEventListener('resize',function(){syncPad();fades();update();});
+  nav.addEventListener('scroll',fades,{passive:true});
+  syncPad();update();fades();
+})();
 </script>
 </body>
 </html>
