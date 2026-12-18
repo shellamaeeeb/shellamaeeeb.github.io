@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shella Mae Betalmos | E-commerce Virtual Assistant</title>
+<meta name="claude:search" content="A one-page portfolio website for an e-commerce virtual assistant. Visitors scroll through services, key results, work samples, a dotted experience timeline, tools and a contact section. It has a clean white and navy look with a small jump menu at the top, like a personal landing page or online CV.">
+<meta name="description" content="Shella Mae Betalmos is an e-commerce virtual assistant in the Philippines. Product listings, product pages and SEO, email marketing, listing audits and website testing for online stores on eBay, Shopify and WooCommerce.">
+<meta property="og:title" content="Shella Mae Betalmos | E-commerce Virtual Assistant">
+<meta property="og:description" content="Product listings, product pages and SEO, email marketing and store support for online stores. Open to new clients.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141820);--soft:light-dark(#f4f6f9,#1c212b);--ink:light-dark(#1d2330,#eef1f6);
+--muted:light-dark(#5b6475,#a9b1c0);--navy:light-dark(#323b4c,#c9d3e6);--band:light-dark(#323b4c,#0d1016);
+--line:light-dark(#e3e7ee,#2b3240);--green:light-dark(#1f8a4c,#5fd394);--greenbg:light-dark(#e6f5ec,#173426)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.brand{font-weight:700;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--muted);font-size:14px;padding:10px 10px;border-radius:8px}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;border:1.5px solid var(--navy)}
+.btn.solid{background:var(--navy);color:var(--bg)}
+.btn.ghost{color:var(--navy)}
+.btn:focus-visible,nav a:focus-visible,.ico:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+header.top .btn{min-height:40px;padding:0 14px;font-size:14px}
+@media (max-width:560px){.brand{display:none}}
+section{padding:72px 0}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0 0 32px;max-width:60ch}
+.hero{padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;align-items:center}
+@media (max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .pic{order:-1;width:150px}}
+.pic{width:260px;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--soft);justify-self:center}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--greenbg);color:var(--green);font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.badge i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.name{font-size:18px;font-weight:600;color:var(--muted);margin:0 0 6px}
+.hero p.sub{font-size:19px;max-width:46ch;margin:0 0 28px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.icons{display:flex;gap:10px;margin-top:22px;align-items:center;color:var(--muted);font-size:14px;flex-wrap:wrap}
+.ico{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500}
+.ico svg{width:18px;height:18px}
+.ico.todo{border-style:dashed;color:var(--muted)}
+.alt{background:var(--soft)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--navy);font-weight:500}
+.alt .tag{background:var(--bg)}
+.stats{background:var(--band);color:#fff}
+.stats .lead{color:#c3cad8}
+.nums{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.nums b{display:block;font-size:clamp(52px,9vw,80px);font-weight:800;line-height:1;letter-spacing:-.03em;margin-bottom:8px}
+.nums span{color:#c3cad8;font-size:16px;font-weight:500}
+.ba{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-bottom:28px}
+.ba .lbl{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px}
+.ba ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}.ba li{margin-bottom:8px}
+.ba h3{margin:0 0 10px;font-size:17px}
+.shot{display:block;max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+.shot img{display:block;width:100%;height:auto}
+.ba .ph{aspect-ratio:4/3;border-radius:10px;background:var(--soft);display:grid;place-items:center;color:var(--muted);font-size:14px;text-align:center;padding:16px}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+.stores{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.store{display:flex;flex-direction:column;gap:2px;min-height:44px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;background:var(--bg)}
+.store b{font-size:15px}.store span{font-size:13px;color:var(--muted)}
+.store:hover{border-color:var(--navy)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;border-left:2px dotted var(--navy);opacity:.5}
+.tl li{position:relative;padding:0 0 36px 44px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:5px solid var(--navy)}
+.tl .when{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--ink)}
+.tl h3{margin:4px 0 2px;font-size:19px}
+.tl .role{color:var(--muted);margin:0 0 8px;font-size:15px}
+.tl p.d{margin:0 0 10px;max-width:62ch}
+.tl .links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px}
+.tl .links a{color:var(--navy);font-weight:600;text-underline-offset:3px}
+.tools{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.tools h3{font-size:14px;margin:0 0 10px;color:var(--muted);font-weight:600}
+.contact{background:var(--band);color:#fff;text-align:center}
+.contact .lead{color:#c3cad8;margin:0 auto 28px}
+.contact .btn.solid{background:#fff;color:#323b4c;border-color:#fff}
+.contact .btn.ghost{color:#fff;border-color:#fff}
+.contact .row{justify-content:center}
+.mail{margin-top:18px;color:#c3cad8;font-size:15px}
+.avail{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:24px}
+.avail span{font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1)}
+footer{padding:24px 0;text-align:center;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">Shella Mae Betalmos</a>
+  <nav aria-label="Sections">
+    <a href="#services">Services</a><a href="#results">Results</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#tools">Tools</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn solid" href="mailto:betalmosshellamae1@gmail.com?subject=Hello%20Shella%20Mae">Email me</a>
+</div></header>
+
+<main>
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="badge"><i></i>Open to new clients</div>
+    <p class="name">Shella Mae Betalmos</p>
+    <h1>E-commerce Virtual Assistant</h1>
+    <p class="sub">I help online stores with product listings, product pages, email marketing and day-to-day store tasks.</p>
+    <div class="row">
+      <a class="btn solid" href="mailto:betalmosshellamae1@gmail.com?subject=Hello%20Shella%20Mae">Email me</a>
+      <a class="btn ghost" href="mailto:betalmosshellamae1@gmail.com?subject=Resume%20request">Request my resume</a>
+    </div>
+    <div class="icons">
+      <a class="ico" href="https://www.onlinejobs.ph/jobseekers/info/4802942" target="_blank" rel="noopener" aria-label="OnlineJobs.ph profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>OnlineJobs.ph</a>
+      <a class="ico" href="https://www.linkedin.com/in/shella-mae-betalmos-b7a56a3b8" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn</a>
+      <span>Bohol, Philippines · Works in any time zone</span>
+    </div>
+  </div>
+  <div class="pic"><img src="photo.webp" alt="Shella Mae Betalmos" width="320" height="320"></div>
+</div></section>
+
+<section class="alt" id="services"><div class="wrap">
+  <h2>Services</h2>
+  <p class="lead">What I can take off your plate, and the platforms I do it on.</p>
+  <div class="grid" id="svc"></div>
+</div></section>
+
+<section class="stats" id="results"><div class="wrap">
+  <h2>Results</h2>
+  <p class="lead">A few numbers from recent client work.</p>
+  <div class="nums" id="nums"></div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2>Work samples</h2>
+  <p class="lead">An old listing and the same listing after my rewrite, plus live stores I have worked on.</p>
+  <div class="ba">
+    <div class="card"><div class="lbl">Before</div>
+      <h3>30cm Solar Globe Pillar Light, eBay listing</h3>
+      <ul>
+        <li>The description was for a different light: 500 lumens, a mains-powered E27 bulb and daylight colour only.</li>
+        <li>Buyers couldn't tell the real product was solar, with a remote and 3 light modes.</li>
+        <li>The layout didn't match the SolarEasy store.</li>
+      </ul>
+    </div>
+    <div class="card"><div class="lbl">After</div>
+      <a class="shot" href="https://www.ebay.com.au/itm/287058016434" target="_blank" rel="noopener"><img src="after-globe-light.webp" alt="Rewritten eBay listing for the 30cm Solar Globe Pillar Light, with the SolarEasy header, description, features and specs" loading="lazy"></a>
+      <ul>
+        <li>Rebuilt from the store's product data, so every spec matches the light buyers receive.</li>
+        <li>Branded SolarEasy layout with a description, features, specs table and package contents.</li>
+      </ul>
+      <p class="note">Rewritten December 2026. Tap the picture to see the live listing.</p>
+    </div>
+  </div>
+  <div class="stores" id="stores"></div>
+</div></section>
+
+<section class="alt" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <p class="lead">Newest first.</p>
+  <ol class="tl" id="tl"></ol>
+</div></section>
+
+<section id="tools"><div class="wrap">
+  <h2>Tools</h2>
+  <p class="lead">Apps and platforms I have used for client work.</p>
+  <div class="tools" id="toolgrid"></div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Let's work together</h2>
+  <p class="lead">Tell me about your store and what you need help with. I usually reply within a day.</p>
+  <div class="row">
+    <a class="btn solid" href="mailto:betalmosshellamae1@gmail.com?subject=Hello%20Shella%20Mae">Email me</a>
+    <a class="btn ghost" href="mailto:betalmosshellamae1@gmail.com?subject=Resume%20request">Request my resume</a>
+  </div>
+  <p class="mail">betalmosshellamae1@gmail.com</p>
+  <div class="avail"><span>Full-time, part-time or project work</span><span>Any time zone, night shift included</span><span>Remote only</span></div>
+</div></section>
+</main>
+<footer>Updated December 2026</footer>
+
+<script>
+{
+const svc=[
+ ["Product listings","Titles, item specifics, descriptions and photos that are clear and follow each marketplace's rules.",["eBay","Shopify","WooCommerce","Gumtree","Facebook Marketplace"]],
+ ["Product pages and SEO","Product copy, image alt text, metafields, tags and search listings, with regular Search Console checks.",["Shopify","Google Search Console"]],
+ ["Email marketing","Campaigns and seasonal promotions, subscriber list cleaning and fixing sending problems.",["Omnisend"]],
+ ["Listing audits","Checking hundreds of listings for wrong settings, duplicates and missing details, then fixing them.",["eBay","Shopify","WooCommerce","Google Sheets"]],
+ ["Website testing","Test checklists, findings logs and retest reports so your developer knows exactly what to fix.",["Google Docs","Google Sheets"]],
+ ["Content and visuals","SEO blog drafts, product images, banners and short product videos.",["Canva","CapCut","WordPress"]]
+];
+const nums=[["1,000+","eBay listings handled"],["400+","listings audited and fixed"],["200+","product pages improved"]];
+const stores=[
+ ["SolarEasy","Shopify store · Australia","https://www.solareasy.com.au/"],
+ ["Auto Parts O' Souq","eBay store · Australia","https://www.ebay.com.au/str/auopartsouq"],
+ ["Auto Parts O' Souq","WooCommerce site · Australia","https://autopartsouq.com.au/"],
+ ["White Horse Technical Ltd","eBay store · UK","https://www.ebay.co.uk/str/whitehorsetechnicalltd"],
+ ["UnixSurplus","eBay listings","https://unixsurplus.com/"],
+ ["PlusDrives","eBay store","https://www.ebay.com/str/plusdrives"]
+];
+const tl=[
+ {d:"Apr 2026 to now",c:"Australia",t:"SolarEasy and LifeEasy",r:"E-commerce Virtual Assistant · Full-time",
+  p:"Create and optimise eBay listings from Shopify product data, with price research in Terapeak and ZIK Analytics. Optimise Shopify product pages for search, build and schedule email campaigns, and create product images.",
+  g:["eBay","Shopify","Terapeak","ZIK Analytics","Omnisend","Search Console","Canva"],l:[["SolarEasy website","https://www.solareasy.com.au/"],["LifeEasy eBay","https://www.ebay.com.au/str/lifeasyaus"]]},
+ {d:"Dec 2025 to Mar 2026",c:"Australia",t:"Auto Parts O' Souq",r:"E-commerce Virtual Assistant · Client work",
+  p:"Listed and updated car parts across the eBay store, WooCommerce website, Gumtree and Facebook Marketplace.",
+  g:["eBay","WooCommerce","Gumtree","Facebook Marketplace"],l:[["eBay store","https://www.ebay.com.au/str/auopartsouq"],["Website","https://autopartsouq.com.au/"]]},
+ {d:"Dec 2025 to Mar 2026",c:"UK",t:"White Horse Technical Ltd",r:"E-commerce Virtual Assistant · Client work",
+  p:"Listed and updated products on the UK eBay store.",
+  g:["eBay"],l:[["eBay store","https://www.ebay.co.uk/str/whitehorsetechnicalltd"]]},
+ {d:"Dec 2025 to Mar 2026",c:"",t:"UnixSurplus and PlusDrives",r:"E-commerce Virtual Assistant · Client work",
+  p:"Managed eBay listings for UnixSurplus, and listed and updated products on the PlusDrives eBay store.",
+  g:["eBay"],l:[["UnixSurplus website","https://unixsurplus.com/"],["PlusDrives eBay","https://www.ebay.com/str/plusdrives"]]},
+ {d:"Dec 2025 to Mar 2026",c:"",t:"GlimmerTech",r:"Data Annotator",
+  p:"Labelled and categorised datasets and maps for AI training, following detailed guidelines.",g:[],l:[]},
+ {d:"Feb 2025 to Dec 2025",c:"Philippines",t:"Lifewood Data Technology",r:"Data Entry Specialist",
+  p:"Entered and verified large volumes of historical family records in spreadsheets.",g:["Google Sheets","MS Office"],l:[]}
+];
+const tools=[
+ ["Stores and marketplaces",["eBay Seller Hub","Shopify","WooCommerce","Gumtree","Facebook Marketplace"]],
+ ["Market and price research",["Terapeak","ZIK Analytics"]],
+ ["Email, reviews and SEO",["Omnisend","LOOX Reviews","Google Search Console"]],
+ ["Design and video",["Canva","CapCut","Figma","After Effects"]],
+ ["Websites",["WordPress","Carrd"]],
+ ["Sheets and documents",["Google Sheets","Google Docs","Google Drive","MS Office"]],
+ ["Teamwork and time tracking",["Notion","Hubstaff","Zoom","Loom","Fireflies","Google Chat","Telegram"]],
+ ["AI tools",["Claude","ChatGPT","Gemini"]]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tg=a=>`<div class="tags">${a.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`;
+document.getElementById('svc').innerHTML=svc.map(([h,p,g])=>`<div class="card"><h3>${esc(h)}</h3><p>${esc(p)}</p>${tg(g)}</div>`).join('');
+document.getElementById('nums').innerHTML=nums.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+document.getElementById('stores').innerHTML=stores.map(([n,s,u])=>`<a class="store" href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${esc(s)}</span></a>`).join('');
+document.getElementById('tl').innerHTML=tl.map(e=>`<li><div class="when">${esc(e.d)}${e.c?`<span class="flag">${esc(e.c)}</span>`:''}</div><h3>${esc(e.t)}</h3><p class="role">${esc(e.r)}</p><p class="d">${esc(e.p)}</p>${e.g.length?tg(e.g):""}${e.l.length?`<div class="links">${e.l.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join('')}</div>`:''}</li>`).join('');
+document.getElementById('toolgrid').innerHTML=tools.map(([h,a])=>`<div><h3>${esc(h)}</h3>${tg(a)}</div>`).join('');
+for(const a of document.querySelectorAll('.ico.todo'))a.addEventListener('click',e=>e.preventDefault());
+}
+</script>
+</body>
+</html>
