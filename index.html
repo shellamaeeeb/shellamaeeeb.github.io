@@ -170,7 +170,7 @@ footer{padding:24px 0;text-align:center;color:var(--muted);font-size:13px}
       </ul>
     </div>
     <div class="card"><div class="lbl">After</div>
-      <a class="shot" href="https://www.ebay.com.au/itm/287058016434" target="_blank" rel="noopener"><img src="after-globe-light.webp" alt="Rewritten eBay listing for the 30cm Solar Globe Pillar Light, with the SolarEasy header, description, features and specs" loading="lazy"></a>
+      <a class="shot" href="https://www.ebay.com.au/itm/287058016434" target="_blank" rel="noopener"><img src="after-globe-light.webp" width="1000" height="1372" alt="Rewritten eBay listing for the 30cm Solar Globe Pillar Light, with the SolarEasy header, description, features and specs" loading="lazy"></a>
       <ul>
         <li>Rebuilt from the store's product data, so every spec matches the light buyers receive.</li>
         <li>Branded SolarEasy layout with a description, features, specs table and package contents.</li>
@@ -275,6 +275,11 @@ for(const a of document.querySelectorAll('.ico.todo'))a.addEventListener('click'
   var last=null, lockI=-1, lockY=0, lockT=0;
   function headH(){return head?head.getBoundingClientRect().height:60;}
   function topOf(el){return el.getBoundingClientRect().top+window.scrollY;}
+  var fixes=0;
+  function targetY(sec){
+    var max=root.scrollHeight-window.innerHeight;
+    return Math.max(0,Math.min(max,Math.round(topOf(sec)-headH()-12)));
+  }
   function syncPad(){root.style.scrollPaddingTop=(Math.round(headH())+12)+'px';}
   function centerTab(a){
     if(!a||nav.scrollWidth<=nav.clientWidth+1)return;
@@ -299,6 +304,12 @@ for(const a of document.querySelectorAll('.ico.todo'))a.addEventListener('click'
   function update(){
     if(lockI>=0){
       if(Math.abs(window.scrollY-lockY)>3&&Date.now()-lockT<1500)return;
+      var ty=targetY(secs[lockI]);
+      if(Math.abs(ty-window.scrollY)>4&&fixes<3){
+        fixes++;lockY=ty;lockT=Date.now();
+        window.scrollTo({top:ty,behavior:'auto'});
+        return;
+      }
       lockI=-1;
     }
     var i=-1, y=window.scrollY+headH()+24;
@@ -310,9 +321,8 @@ for(const a of document.querySelectorAll('.ico.todo'))a.addEventListener('click'
     a.addEventListener('click',function(e){
       var sec=secs[j]; if(!sec)return;
       e.preventDefault();
-      var max=root.scrollHeight-window.innerHeight;
-      var y=Math.max(0,Math.min(max,Math.round(topOf(sec)-headH()-12)));
-      lockI=j; lockY=y; lockT=Date.now();
+      var y=targetY(sec);
+      lockI=j; lockY=y; lockT=Date.now(); fixes=0;
       setActive(j);
       window.scrollTo({top:y,behavior:reduce?'auto':'smooth'});
       try{history.replaceState(null,'','#'+sec.id);}catch(err){}
